@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing Studio AI — Luxury Product Photo & Listing Workbench</title>
+  <meta name="description" content="Transform everyday clothing and product photos into luxury studio listings for Vinted, Bazoš, and eBay. Precision AI cutouts, true-color linear lighting, and multi-provider listing copywriting for Windows.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="alternate icon" type="image/x-icon" href="assets/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="atelier-particles" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <div class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#top" class="brand-link">
+        <img src="assets/logo.svg" alt="Listing Studio AI Logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">Listing Studio AI</span>
+          <span class="brand-sub" data-i18n="brand_sub">Atelier Edition</span>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#how-it-works" data-i18n="nav_how">How It Works</a>
+        <a href="#showcase" data-i18n="nav_showcase">Studio</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="sk">SK</button>
+        </div>
+        <a href="#download" class="btn btn-gold btn-sm" data-i18n="nav_cta">Download .exe</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div data-reveal>
+        <span class="kicker" data-i18n="hero_kicker">◆ Atelier Edition • Windows 10 / 11</span>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title_1">Bedroom Photos, Elevated to</span>
+          <span class="gold-gradient-text" data-i18n="hero_title_2">Luxury Storefronts.</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Studio-grade AI cutouts, true-color linear lighting correction, and tailored Vinted, Bazoš, and eBay listing copy — running locally on your Windows desktop with zero subscriptions.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#download" class="btn btn-gold" data-i18n="hero_btn_dl">
+            <span>↓</span> Download for Windows
+          </a>
+          <a href="#how-it-works" class="btn btn-outline" data-i18n="hero_btn_how">
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item"><span class="trust-dot"></span> <span data-i18n="trust_1">Local Cutout AI (bria-rmbg)</span></div>
+          <div class="trust-item"><span class="trust-dot"></span> <span data-i18n="trust_2">6 Languages incl. Slovenčina</span></div>
+          <div class="trust-item"><span class="trust-dot"></span> <span data-i18n="trust_3">Zero Cloud Photo Uploads</span></div>
+        </div>
+      </div>
+
+      <!-- Interactive Before/After Studio Stage -->
+      <div class="studio-window" data-reveal>
+        <div class="studio-win-bar">
+          <div class="win-brand">
+            <img src="assets/logo.svg" alt="Studio Icon">
+            <span>Listing Studio AI — Split Preview</span>
+          </div>
+          <div class="win-status-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="win_ready">Cutout AI Ready</span>
+          </div>
+        </div>
+
+        <div class="split-stage" id="splitStage">
+          <!-- AFTER (Studio Ready) -->
+          <div class="split-layer split-after" id="splitAfter" data-bg="studio">
+            <span class="split-badge right" data-i18n="badge_after">STUDIO READY</span>
+            <svg class="garment-svg" viewBox="0 0 260 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Studio Processed T-Shirt">
+              <defs>
+                <filter id="studioShadow" x="-25%" y="-15%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#0A090E" flood-opacity="0.22"/>
+                </filter>
+                <linearGradient id="shirtClean" x1="40" y1="30" x2="220" y2="260" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="55%" stop-color="#F7F7F8"/>
+                  <stop offset="100%" stop-color="#EAECEF"/>
+                </linearGradient>
+              </defs>
+              <g filter="url(#studioShadow)">
+                <path d="M90 34 C104 52 156 52 170 34 L208 50 L242 96 L212 122 L192 98 L192 254 C192 260 187 264 181 264 H79 C73 264 68 260 68 254 V98 L48 122 L18 96 L52 50 L90 34 Z"
+                      fill="url(#shirtClean)" stroke="#D9DCE2" stroke-width="1.5"/>
+                <path d="M90 34 C104 56 156 56 170 34 C156 44 104 44 90 34 Z" fill="#E3E6EC"/>
+                <path d="M88 94 V246 M172 94 V246" stroke="#ECEEF2" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Crisp Atelier Crest on Shirt -->
+                <rect x="148" y="96" width="24" height="24" rx="6" fill="#141118" stroke="#D4AF37" stroke-width="1.4"/>
+                <path d="M160 101 L153 108 L160 115 L167 108 Z" stroke="#F1D483" stroke-width="1.4"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- BEFORE (Indoor Photo with Warm Cast & Wrinkled Bed Sheet Background) -->
+          <div class="split-layer split-before" id="splitBefore">
+            <span class="split-badge left" data-i18n="badge_before">ORIGINAL</span>
+            <svg class="garment-svg" viewBox="0 0 260 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Original Indoor T-Shirt">
+              <defs>
+                <linearGradient id="shirtWarm" x1="30" y1="30" x2="230" y2="265" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EBDCC4"/>
+                  <stop offset="50%" stop-color="#D4C0A2"/>
+                  <stop offset="100%" stop-color="#B09878"/>
+                </linearGradient>
+              </defs>
+              <!-- Indoor bedsheet folds behind shirt -->
+              <path d="M-40 220 Q70 190 150 225 T310 210" stroke="#7A634A" stroke-opacity="0.35" stroke-width="16" fill="none"/>
+              <path d="M-30 90 Q90 120 180 85 T300 100" stroke="#6E573E" stroke-opacity="0.25" stroke-width="12" fill="none"/>
+              <!-- Warm-cast shirt -->
+              <g transform="rotate(-2.5 130 145)">
+                <path d="M90 34 C104 52 156 52 170 34 L208 50 L242 96 L212 122 L192 98 L192 254 C192 260 187 264 181 264 H79 C73 264 68 260 68 254 V98 L48 122 L18 96 L52 50 L90 34 Z"
+                      fill="url(#shirtWarm)" stroke="#9C8467" stroke-width="1.5"/>
+                <path d="M90 34 C104 56 156 56 170 34 C156 44 104 44 90 34 Z" fill="#BCA687"/>
+                <path d="M96 140 Q125 162 158 145 M82 195 Q128 176 176 205" stroke="#9B8264" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="148" y="96" width="24" height="24" rx="6" fill="#2A2018" stroke="#9E8242" stroke-width="1.2"/>
+                <path d="M160 101 L153 108 L160 115 L167 108 Z" stroke="#C5AA6A" stroke-width="1.2"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="split-divider" id="splitDivider">
+            <div class="split-handle">⇄</div>
+          </div>
+        </div>
+
+        <div class="studio-controls">
+          <div class="swatch-group">
+            <span class="swatch-label" data-i18n="ctrl_backdrop">Backdrop:</span>
+            <button type="button" class="swatch-btn active" data-bg-choice="studio" data-i18n="bg_studio">Studio</button>
+            <button type="button" class="swatch-btn" data-bg-choice="white" data-i18n="bg_white">White</button>
+            <button type="button" class="swatch-btn" data-bg-choice="obsidian" data-i18n="bg_black">Black</button>
+            <button type="button" class="swatch-btn" data-bg-choice="champagne" data-i18n="bg_gold">Gold</button>
+          </div>
+          <div class="wipe-range-wrap">
+            <span data-i18n="ctrl_wipe">Wipe</span>
+            <input type="range" min="8" max="92" value="50" class="wipe-range" id="wipeRange" aria-label="Split Wipe Position">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ecosystem Strip -->
+  <div class="ecosystem-strip" aria-label="Supported Models and Marketplaces">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>◆</span> bria-rmbg Cutout AI</div>
+      <div class="marquee-item"><span>◆</span> BiRefNet General</div>
+      <div class="marquee-item"><span>◆</span> Linear-Light White Balance</div>
+      <div class="marquee-item"><span>◆</span> NVIDIA NIM Vision</div>
+      <div class="marquee-item"><span>◆</span> Google Gemini</div>
+      <div class="marquee-item"><span>◆</span> OpenAI GPT-4o</div>
+      <div class="marquee-item"><span>◆</span> Groq &amp; DeepSeek</div>
+      <div class="marquee-item"><span>◆</span> Vinted • Bazoš • eBay</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item"><span>◆</span> bria-rmbg Cutout AI</div>
+      <div class="marquee-item"><span>◆</span> BiRefNet General</div>
+      <div class="marquee-item"><span>◆</span> Linear-Light White Balance</div>
+      <div class="marquee-item"><span>◆</span> NVIDIA NIM Vision</div>
+      <div class="marquee-item"><span>◆</span> Google Gemini</div>
+      <div class="marquee-item"><span>◆</span> OpenAI GPT-4o</div>
+      <div class="marquee-item"><span>◆</span> Groq &amp; DeepSeek</div>
+      <div class="marquee-item"><span>◆</span> Vinted • Bazoš • eBay</div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="kicker" data-i18n="about_kicker">◆ About Listing Studio AI</span>
+        <h2 class="section-title" data-i18n="about_title">Crafted for Resellers Who Care About Presentation.</h2>
+        <p class="section-sub" data-i18n="about_sub">
+          Clean photography and trustworthy copy sell items faster. Listing Studio AI combines studio image science with your choice of vision AI in one obsidian desktop workbench.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="luxury-card" data-spotlight data-reveal>
+          <div class="card-icon">✂</div>
+          <h3 data-i18n="feat_1_title">Precision AI Cutouts</h3>
+          <p data-i18n="feat_1_desc">Powered by bria-rmbg and BiRefNet with connected-component cleanup, pinhole filling, fringe trimming, and boundary color decontamination.</p>
+          <span class="card-tag">bria-rmbg • birefnet-general • u2net</span>
+        </article>
+
+        <article class="luxury-card" data-spotlight data-reveal>
+          <div class="card-icon">☀</div>
+          <h3 data-i18n="feat_2_title">True-Color Studio Lighting</h3>
+          <p data-i18n="feat_2_desc">Scene-aware linear-light white balance removes yellow indoor casts while CIELAB fabric masking protects logos, sage, pastel, and black tones.</p>
+          <span class="card-tag">Linear RGB • CIELAB Mask • UnsharpMask</span>
+        </article>
+
+        <article class="luxury-card" data-spotlight data-reveal>
+          <div class="card-icon">▣</div>
+          <h3 data-i18n="feat_3_title">Luxury Backdrops &amp; Shadows</h3>
+          <p data-i18n="feat_3_desc">Place garments onto Studio Light (#F2F3F5), Pure White, Obsidian, Gray, Checkerboard, or custom HEX palettes with ambient drop shadows.</p>
+          <span class="card-tag">1200×1200 • 1080×1080 • Custom HEX</span>
+        </article>
+
+        <article class="luxury-card" data-spotlight data-reveal>
+          <div class="card-icon">✦</div>
+          <h3 data-i18n="feat_4_title">AI Listing Copywriter</h3>
+          <p data-i18n="feat_4_desc">Connect NVIDIA, Gemini, OpenAI, Groq, or DeepSeek to inspect your photos and draft structured titles, condition notes, and tags for Vinted, Bazoš, and eBay.</p>
+          <span class="card-tag">BYOK • Multi-Provider Vision</span>
+        </article>
+
+        <article class="luxury-card" data-spotlight data-reveal>
+          <div class="card-icon">◎</div>
+          <h3 data-i18n="feat_5_title">6-Language Atelier UI</h3>
+          <p data-i18n="feat_5_desc">Starts with an animated language launcher and switches live across Slovenčina, English, Čeština, Deutsch, Polski, and Español.</p>
+          <span class="card-tag">SK • EN • CZ • DE • PL • ES</span>
+        </article>
+
+        <article class="luxury-card" data-spotlight data-reveal>
+          <div class="card-icon">◈</div>
+          <h3 data-i18n="feat_6_title">Local-First Privacy</h3>
+          <p data-i18n="feat_6_desc">All photo processing runs locally on your PC. Your API keys remain in your local config.json file—never routed through third-party servers.</p>
+          <span class="card-tag">Zero Subscriptions • Local Config</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="kicker" data-i18n="how_kicker">◆ Workflow</span>
+        <h2 class="section-title" data-i18n="how_title">From Raw Snapshot to Ready-to-Post in Three Steps.</h2>
+        <p class="section-sub" data-i18n="how_sub">
+          Designed to eliminate repetitive cropping, color fixing, and listing rewrites.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card" data-reveal>
+          <div class="step-num">01</div>
+          <h3 data-i18n="step_1_title">Drop or Paste Photos</h3>
+          <p data-i18n="step_1_desc">Drag and drop JPG, PNG, or WEBP photos straight into the gallery, or press Ctrl+V to paste screenshots directly from your clipboard.</p>
+        </div>
+
+        <div class="step-card" data-reveal>
+          <div class="step-num">02</div>
+          <h3 data-i18n="step_2_title">Process in One Click</h3>
+          <p data-i18n="step_2_desc">Listing Studio AI removes distracting backgrounds, balances indoor lighting, frames the garment at 1200×1200, and adds a natural studio shadow.</p>
+        </div>
+
+        <div class="step-card" data-reveal>
+          <div class="step-num">03</div>
+          <h3 data-i18n="step_3_title">Compare, Generate &amp; Copy</h3>
+          <p data-i18n="step_3_desc">Inspect results with the interactive Split-Wipe preview, generate marketplace-ready copy with your chosen AI provider, and copy directly to Vinted, Bazoš, or eBay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Showcase -->
+  <section id="showcase">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="kicker" data-i18n="show_kicker">◆ Inside The Workbench</span>
+        <h2 class="section-title" data-i18n="show_title">Three Dedicated Tabs. Zero Clutter.</h2>
+      </div>
+
+      <div class="showcase-box" data-reveal>
+        <div class="showcase-tabs" role="tablist">
+          <button type="button" class="showcase-tab active" data-tab="tab1" data-i18n="tab_1">Listing &amp; Photos</button>
+          <button type="button" class="showcase-tab" data-tab="tab2" data-i18n="tab_2">Backgrounds &amp; Style</button>
+          <button type="button" class="showcase-tab" data-tab="tab3" data-i18n="tab_3">API Keys &amp; Privacy</button>
+        </div>
+
+        <div class="showcase-panel active" id="tab1">
+          <div class="showcase-copy">
+            <h3 data-i18n="tab1_title">Photo Gallery &amp; AI Copy Side by Side</h3>
+            <p data-i18n="tab1_desc">Load multiple garment angles at once, process the entire batch together, compare before/after with the wipe slider, and generate structured listing copy using the processed studio photos.</p>
+            <ul class="spec-list">
+              <li data-i18n="tab1_li1">Drag-and-drop, file picker, and instant Ctrl+V clipboard paste</li>
+              <li data-i18n="tab1_li2">One-click Windows clipboard photo copy or JPG/PNG/WebP export</li>
+              <li data-i18n="tab1_li3">Marketplace presets for Vinted, Bazoš, and eBay</li>
+            </ul>
+          </div>
+          <div class="showcase-mock">
+            <div class="mock-row"><span>Default Output Canvas</span><span class="mock-val">1200 × 1200 px</span></div>
+            <div class="mock-row"><span>Cutout Verification</span><span class="mock-val">Split Wipe / Original / Studio</span></div>
+            <div class="mock-row"><span>Clipboard Shortcut</span><span class="mock-val">Ctrl+V Paste &amp; 1-Click Copy</span></div>
+            <div class="mock-row"><span>Listing Export</span><span class="mock-val">Copy All + Custom Notes</span></div>
+          </div>
+        </div>
+
+        <div class="showcase-panel" id="tab2">
+          <div class="showcase-copy">
+            <h3 data-i18n="tab2_title">Fine-Grained Cutout &amp; Studio Controls</h3>
+            <p data-i18n="tab2_desc">Choose between 6 rembg neural cutout models, preview background swatches live, and dial in brightness, contrast, sharpness, padding, and soft studio drop shadows.</p>
+            <ul class="spec-list">
+              <li data-i18n="tab2_li1">6 cutout models with automatic fallback if weights fail</li>
+              <li data-i18n="tab2_li2">Studio Light (#F2F3F5), White, Black, Gray, Checkerboard &amp; Custom HEX</li>
+              <li data-i18n="tab2_li3">Padding 0–22% and Square 1200×1200, 1080×1080, or Original Aspect</li>
+            </ul>
+          </div>
+          <div class="showcase-mock">
+            <div class="mock-row"><span>Default Cutout Model</span><span class="mock-val">bria-rmbg</span></div>
+            <div class="mock-row"><span>Studio Preset Backdrop</span><span class="mock-val">Studio Light (#F2F3F5)</span></div>
+            <div class="mock-row"><span>Enhancement Pipeline</span><span class="mock-val">Linear WB + CIELAB + Unsharp</span></div>
+            <div class="mock-row"><span>Drop Shadow</span><span class="mock-val">Soft Ambient Studio Shadow</span></div>
+          </div>
+        </div>
+
+        <div class="showcase-panel" id="tab3">
+          <div class="showcase-copy">
+            <h3 data-i18n="tab3_title">Bring Your Own Key — Zero Lock-In</h3>
+            <p data-i18n="tab3_desc">Store API keys locally for NVIDIA NIM, Gemini, OpenAI, Groq, and DeepSeek. Switch providers or custom model IDs anytime with masked key visibility.</p>
+            <ul class="spec-list">
+              <li data-i18n="tab3_li1">Vision + Text support for NVIDIA, Gemini, OpenAI, and Groq</li>
+              <li data-i18n="tab3_li2">Text-only DeepSeek mode using Product Notes</li>
+              <li data-i18n="tab3_li3">Saved locally beside the app in config.json</li>
+            </ul>
+          </div>
+          <div class="showcase-mock">
+            <div class="mock-row"><span>NVIDIA NIM</span><span class="mock-val">nemotron-3.5-super-vl</span></div>
+            <div class="mock-row"><span>Google Gemini</span><span class="mock-val">gemini-2.5-flash</span></div>
+            <div class="mock-row"><span>OpenAI</span><span class="mock-val">gpt-4o-mini</span></div>
+            <div class="mock-row"><span>Groq Vision</span><span class="mock-val">llama-4-scout-17b</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section id="download">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="kicker" data-i18n="dl_kicker">◆ Official Windows Release</span>
+        <h2 class="section-title" data-i18n="dl_title">Download Listing Studio AI</h2>
+        <p class="section-sub" data-i18n="dl_sub">Standalone Windows executable. No Python installation or setup wizard required.</p>
+      </div>
+
+      <div class="download-card" data-reveal>
+        <div class="download-top">
+          <div class="download-identity">
+            <img src="assets/logo.svg" alt="Listing Studio AI Seal">
+            <div>
+              <h3>Listing Studio AI</h3>
+              <p data-i18n="dl_edition">v2.0 Obsidian Atelier Edition • Standalone Windows Desktop App</p>
+            </div>
+          </div>
+
+          <a href="../dist/Listing%20Studio%20AI.exe" download="Listing Studio AI.exe" class="btn btn-gold" id="downloadExeBtn" data-i18n="dl_btn">
+            ↓ Download .exe (124.3 MiB)
+          </a>
+        </div>
+
+        <div class="release-specs">
+          <div class="release-spec">
+            <span data-i18n="spec_os_lbl">Operating System</span>
+            <strong>Windows 10 / 11 (64-bit)</strong>
+          </div>
+          <div class="release-spec">
+            <span data-i18n="spec_pkg_lbl">Package</span>
+            <strong>Listing Studio AI.exe</strong>
+          </div>
+          <div class="release-spec">
+            <span data-i18n="spec_size_lbl">File Size</span>
+            <strong id="exeSizeVal">124.3 MiB (130.4 MB)</strong>
+          </div>
+          <div class="release-spec">
+            <span data-i18n="spec_lang_lbl">Languages</span>
+            <strong>SK, EN, CZ, DE, PL, ES</strong>
+          </div>
+        </div>
+
+        <div class="checksum-bar">
+          <div>
+            <span>SHA-256: </span>
+            <code id="sha256Code">74D2F9704F4FBEB934488E99C226397E6E710E2F255C871758F9A6A85A88B1AC</code>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="copyHashBtn" data-i18n="copy_hash">Copy SHA-256</button>
+        </div>
+
+        <div class="download-notes">
+          <div data-i18n="dl_note_1">• First cutout run automatically downloads the bria-rmbg model weights locally for offline reuse.</div>
+          <div data-i18n="dl_note_2">• If Windows SmartScreen prompts on first launch of an unsigned standalone .exe, choose "More info" → "Run anyway".</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="kicker" data-i18n="faq_kicker">◆ Questions &amp; Answers</span>
+        <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list" data-reveal>
+        <div class="faq-item open">
+          <button type="button" class="faq-trigger">
+            <span data-i18n="faq_q1">Do I need Python or extra libraries installed to run Listing Studio AI?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <p data-i18n="faq_a1">No. Listing Studio AI.exe is packaged as a standalone Windows 64-bit executable with its Python runtime, CustomTkinter interface, and image processing pipeline bundled inside.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span data-i18n="faq_q2">Are my product photos uploaded to your servers?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <p data-i18n="faq_a2">No. Background removal, studio lighting, and framing run locally on your Windows PC. Images are only sent to an AI provider when you explicitly click Generate Listing using your own API key.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span data-i18n="faq_q3">How do AI API keys work and which providers are supported?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <p data-i18n="faq_a3">Listing Studio AI uses a Bring-Your-Own-Key (BYOK) model with zero middleman fees. Paste your API key in the API Keys tab for NVIDIA NIM, Google Gemini, OpenAI, Groq, or DeepSeek—all stored locally in config.json.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span data-i18n="faq_q4">Why does the very first background removal take a bit longer?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <p data-i18n="faq_a4">On the first run of bria-rmbg (or another selected rembg model), the model weights are downloaded and cached locally on your computer. Every subsequent photo cutout runs directly from that local cache.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span data-i18n="faq_q5">Why does it fix t-shirt colors instead of washing them out?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <p data-i18n="faq_a5">The Studio Lighting &amp; Clarity pipeline estimates ambient color casts in linear RGB space and builds a CIELAB dominant-fabric mask so printed logos, sage greens, pastel blues, creams, and deep blacks stay true to life.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span data-i18n="faq_q6">Does it support Slovak and Vinted / Bazoš listings?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <p data-i18n="faq_a6">Yes. You can select Slovenčina (SK) right from the animated startup screen or header switcher, and target Vinted, Bazoš, or eBay directly in the AI Listing Generator.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand-link">
+        <img src="assets/logo.svg" alt="Listing Studio AI Logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">Listing Studio AI</span>
+          <span class="brand-sub" data-i18n="footer_sub">Obsidian Atelier • Windows</span>
+        </div>
+      </a>
+
+      <div class="footer-links">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#how-it-works" data-i18n="nav_how">How It Works</a>
+        <a href="#showcase" data-i18n="nav_showcase">Studio</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+      </div>
+
+      <span style="color: var(--muted); font-size: 0.82rem;" data-i18n="footer_copy">Built for Vinted, Bazoš &amp; eBay resellers.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
