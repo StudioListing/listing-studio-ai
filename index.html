@@ -40,7 +40,7 @@
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="sk">SK</button>
         </div>
-        <a href="#download" class="btn btn-gold btn-sm" data-i18n="nav_cta">Download .exe</a>
+        <a href="#download" class="btn btn-gold btn-sm" data-i18n="nav_cta">Download Setup</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
       </div>
     </nav>
@@ -354,7 +354,7 @@
       <div class="section-header" data-reveal>
         <span class="kicker" data-i18n="dl_kicker">◆ Official Windows Release</span>
         <h2 class="section-title" data-i18n="dl_title">Download Listing Studio AI</h2>
-        <p class="section-sub" data-i18n="dl_sub">Standalone Windows executable. No Python installation or setup wizard required.</p>
+        <p class="section-sub" data-i18n="dl_sub">Windows installer (Setup). Fast launch, desktop shortcut, and no Python installation required.</p>
       </div>
 
       <div class="download-card" data-reveal>
@@ -363,12 +363,12 @@
             <img src="assets/logo.svg" alt="Listing Studio AI Seal">
             <div>
               <h3>Listing Studio AI</h3>
-              <p data-i18n="dl_edition">v2.0 Obsidian Atelier Edition • Standalone Windows Desktop App</p>
+              <p data-i18n="dl_edition">v2.0 Obsidian Atelier Edition • Windows Desktop Installer</p>
             </div>
           </div>
 
-          <a href="https://github.com/StudioListing/listing-studio-ai/releases/download/v1.0.0/Listing.Studio.AI.exe" download="Listing.Studio.AI.exe" class="btn btn-gold" id="downloadExeBtn" data-i18n="dl_btn">
-            ↓ Download .exe (124.3 MiB)
+          <a href="https://github.com/StudioListing/listing-studio-ai/releases/download/v1.0.0/ListingStudioAI_Setup.exe" download="ListingStudioAI_Setup.exe" class="btn btn-gold" id="downloadExeBtn" data-i18n="dl_btn">
+            ↓ Download Installer (.exe)
           </a>
         </div>
 
@@ -379,11 +379,11 @@
           </div>
           <div class="release-spec">
             <span data-i18n="spec_pkg_lbl">Package</span>
-            <strong>Listing Studio AI.exe</strong>
+            <strong>ListingStudioAI_Setup.exe</strong>
           </div>
           <div class="release-spec">
-            <span data-i18n="spec_size_lbl">File Size</span>
-            <strong id="exeSizeVal">124.3 MiB (130.4 MB)</strong>
+            <span data-i18n="spec_size_lbl">Install Path</span>
+            <strong id="exeSizeVal">LocalAppData (No Admin)</strong>
           </div>
           <div class="release-spec">
             <span data-i18n="spec_lang_lbl">Languages</span>
@@ -401,7 +401,7 @@
 
         <div class="download-notes">
           <div data-i18n="dl_note_1">• First cutout run automatically downloads the bria-rmbg model weights locally for offline reuse.</div>
-          <div data-i18n="dl_note_2">• If Windows SmartScreen prompts on first launch of an unsigned standalone .exe, choose "More info" → "Run anyway".</div>
+          <div data-i18n="dl_note_2">• If Windows SmartScreen prompts on first launch of the unsigned installer, choose "More info" → "Run anyway".</div>
         </div>
       </div>
     </div>
@@ -423,7 +423,7 @@
           </button>
           <div class="faq-body">
             <div class="faq-body-inner">
-              <p data-i18n="faq_a1">No. Listing Studio AI.exe is packaged as a standalone Windows 64-bit executable with its Python runtime, CustomTkinter interface, and image processing pipeline bundled inside.</p>
+              <p data-i18n="faq_a1">No. ListingStudioAI_Setup.exe installs everything needed — including its Python runtime, CustomTkinter interface, and image processing pipeline.</p>
             </div>
           </div>
         </div>
